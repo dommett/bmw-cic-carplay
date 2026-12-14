@@ -1,21 +1,66 @@
-# Troubleshooting branches
+# Prerequisites and troubleshooting
 
 [Golden path](../README.md) | [Files](DOWNLOADS.md) | [Vehicle reports](COMPATIBILITY.md)
 
-Work on one symptom at a time, while parked. Keep the original ZIP and coding backup. Do not repeatedly flash firmware or apply unrelated coding recipes to diagnose a missing file.
+Complete the version and OBD-II coding checks **before running the CarPlay installer**. Then use the symptom branches below. Work while parked, keep the original ZIP and coding backup, and do not repeatedly flash firmware or apply unrelated coding recipes to diagnose a missing file.
+
+## Checking CIC type and version
+
+**Required result:** identify CIC Professional/HIGH, save its software identifiers, and compare the actual setup with the [reported builds](COMPATIBILITY.md). A chassis/year, navigation-map version, Bluetooth/media update version or vehicle I-level alone does not establish a matching HmiMain/DSP profile.
+
+| What to record | How to obtain it | What it proves |
+|---|---|---|
+| Actual head-unit identity | Read the CIC/HU_CIC ECU identification using a compatible BMW diagnostic/coding setup; account for retrofits | Whether the installed unit is the expected CIC, rather than assuming it from the car's build date or screen appearance |
+| E-series coding-description/family label, such as `CIC.C1A` | Read **CIC** with NCS Expert and note its detected module/data-file identifier; preserve the original trace. Use compatible BMW diagnostics for the ECU's additional software identification | A useful family/coding-level clue, **not** the exact running HmiMain binary or universal CarPlay approval |
+| F-series software IDs | Read the actual HU_CIC software inventory with E-Sys or use the optional tool below; retain raw SWFL/BTLD identifiers/versions and the programming date where reported | More useful evidence than a guessed C1A-equivalent label; an unmapped ID remains unknown |
+| Exact HmiMain build, for example `B1107-501-1123I` | Retain it when reported in diagnostics/logs. If ordinary OBD identification does not expose it, ask the maintainer about the [diagnostic-only extraction tools](DOWNLOADS.md#download-list) before installing | The profile distinction that can explain why two nominally C1A cars differ |
+
+Do not install CarPlay merely to discover whether a firmware flash is needed. If the identity/build is unsupported or uncertain, obtain a maintainer assessment first; do not copy another unit's firmware or infer support from a green readiness badge. Known C1A-family [F11](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146125) and [E61](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146412) failures show why this distinction matters.
+
+### Optional F-series Windows version check
+
+The thread's [post 405](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146387) links **[CIC-Info Windows](https://github.com/snusbandit/cic-info-win)**. Its [v0.1.0 release](https://github.com/snusbandit/cic-info-win/releases/tag/v0.1.0) provides `CIC-Info-Windows-x64.exe`. The author documents **F-series HU_CIC at ECU address `0x63`, Windows 64-bit, and OBDLink EX USB**; this is **not an E-series checker or a coding tool**.
+
+If you choose to use this third-party program after reviewing its provenance:
+
+1. Follow the [author's quick start](https://github.com/snusbandit/cic-info-win/blob/f7e557f574d99407d9cb36e194564be9a8270210/README.md). Plug OBDLink EX into the driver's OBD-II socket and laptop USB; confirm its COM port in Windows Device Manager. If needed, use the official FTDI driver, not a random driver bundle.
+2. With the car parked, turn ignition fully on (**Terminal 15**) and wake CIC. Open the utility yourself; select a **live vehicle scan**, not the offline simulator.
+3. Record the actual returned head-unit/software IDs, SVK entries, programming date and any unmapped entries. `NO DATA` is a connection/awake-state failure, not proof of old firmware. The author suggests its software ISO-TP fallback if multi-frame SVK reading fails.
+4. Quit the utility before another program uses that adapter.
+
+**Limits:** the author describes its diagnostic requests as read-only UDS `0x22`. Source inspection shows its "ready" classification comes from a local software-ID mapping and sometimes a programming-date heuristic; it does **not** verify the exact installed CarPlay HmiMain profile. Do not follow a suggested firmware-flashing route just because the dashboard recommends one. We inspected documentation/source and release metadata, **not the executable on a vehicle**. [Assessment implementation](https://github.com/snusbandit/cic-info-win/blob/f7e557f574d99407d9cb36e194564be9a8270210/internal/obd/db.go).
+
+## OBD-II equipment and preparation
+
+The **OBD-II socket** is the vehicle diagnostic connector, normally in the driver's footwell. It is not either of the USB ports used later. The cable/adapter and software must be compatible **with each other and with the particular vehicle/head unit**.
+
+| Coding route | Required equipment/software | Important limit |
+|---|---|---|
+| **E-series desktop** | Windows laptop; suitable **K+DCAN USB** interface/drivers; BMW Standard Tools/EDIABAS with **NCS Expert**, **NCS Dummy**, and matching SP-Daten coding descriptions | NCS Expert communicates with/writes CIC; NCS Dummy interprets/edits its trace. NCS Dummy alone cannot connect to the car. Configure the interface/COM port for EDIABAS and prove a read works before writing. |
+| **F-series desktop** | Windows laptop; **ENET OBD-to-Ethernet** cable and Ethernet interface; compatible **E-Sys + PSdZData** for the installed HU_CIC | For this task use reading and targeted **FDL coding**, not TAL/programming or a firmware update. Do not substitute the E-series NCS/K+DCAN recipe. |
+| **BimmerCode alternative, only where supported** | App/license needed for coding; an adapter supported for the **exact vehicle, phone/OS and head unit** | Check [supported vehicles](https://bimmercode.app/vehicles/) and [approved adapters](https://bimmercode.app/adapters/) before buying. Model support does not guarantee every retrofitted/unlocked HU_CIC can be accessed or every Expert-mode parameter exists. |
+
+**OBDLink EX above is the version-checker's documented interface, not a blanket recommendation for NCS Expert, E-Sys or BimmerCode.** A generic ELM327 fault-code dongle is not interchangeable with K+DCAN/ENET or proof that coding is supported. Obtain tools/data through authorized sources; no coding suite or proprietary data bundle is redistributed here.
+
+Before any coding: park safely, apply the parking brake, select P where applicable, switch ignition on with engine off, turn unnecessary consumers off, and maintain suitable stable battery support. Keep the laptop/phone powered and prevent sleep. Confirm you can read the correct head unit without communication errors. Save the original identification/coding **outside the app and outside this public repository** before changing it. Never write another car's trace or recode the whole vehicle for this plugin.
+
+Sources: [BimmerCode preparation, connection and backup manual](https://bimmercode.app/manual/), community [NCS Expert overview](https://github.com/bmcodex/bmw-oem-tools-documentation/blob/main/docs/tools/ncs-expert.md), [E-Sys overview](https://github.com/bmcodex/bmw-oem-tools-documentation/blob/main/docs/tools/e-sys.md), and the [thread's F10 coding report](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146121). These are coding/identification routes, not firmware-flashing instructions.
 
 ## Coding and a missing CarPlay menu
 
-Back up the **CIC/HU_CIC** coding first. The key reported parameter is **`REMOTE_HMI = aktiv`**. Community checklists also enable `A4A`, `A4A_REMOTE_APPS`, `TERMINAL_UI` and `CONNECTED_DRIVE`, **where present**. These are unit-dependent, not a guarantee that every name exists or every car needs all five. Do not create absent parameters or code another ECU merely to match a screenshot.
+**This is a prerequisite, not just a remedy for a missing menu.** Back up the **CIC/HU_CIC** coding first. The key reported parameter is **`REMOTE_HMI = aktiv`**. Community checklists also enable `A4A`, `A4A_REMOTE_APPS`, `TERMINAL_UI` and `CONNECTED_DRIVE`, **where present**. These are unit-dependent, not a guarantee that every name exists or every car needs all five. Do not create absent parameters or code another ECU merely to match a screenshot.
 
-| Platform | Reported tool route |
+| Route | Read, back up, change, then verify |
 |---|---|
-| E-series | NCS Expert + NCS Dummy with a compatible K+DCAN interface; read and save the actual CIC coding before changing it |
-| F-series | E-Sys with a compatible ENET setup, or supported BimmerCode/adapter combination; users locate `REMOTE_HMI` under HU_CIC > 3000 HMI in Expert mode |
+| **E-series / NCS Expert + NCS Dummy** | Select the correct chassis/profile and **CIC only**. Run the read job (`CODIERDATEN_LESEN` / Read ECU), preserve `FSW_PSW.TRC`, and load that trace with its matching module description in NCS Dummy. Change only the applicable plugin settings, export `FSW_PSW.MAN`, then use a correctly configured manipulation profile and `SG_CODIEREN` for that same CIC. Do not execute a write job during identification. Re-read and compare afterward. |
+| **F-series / E-Sys** | Read/save the vehicle order and actual HU_CIC coding data. In its FDL editor change only the applicable plugin parameters; write the edited FDL to **HU_CIC only** and read it back. Do not replace targeted FDL changes with a whole-car/VO coding or TAL flashing procedure. Have an experienced coder handle unfamiliar E-Sys/profile/data setup. |
+| **Supported BimmerCode route** | Connect using the app's vehicle/adapter-specific procedure; select **HU_CIC**, let it read/create a backup, and export that backup. In **Expert mode > 3000 HMI**, users locate `REMOTE_HMI`; set it to `aktiv`, check other applicable values, tap **Code**, wait for completion and re-read. If the menu/parameter is absent, stop rather than guessing another ECU. |
 
-Evidence: [maintainer on REMOTE_HMI](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-145854), [community coding discussion](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-145902), [F10/BimmerCode success](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146121), [F25 follow-up](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146276), [later checklist](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146359).
+Evidence: [maintainer on REMOTE_HMI](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-145854), [community coding discussion](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-145902), [F10/BimmerCode success](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146121), [F25 follow-up](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146276), [later checklist](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146359), [NCS read/write workflow](https://bimerpro.de/en/blogs/bmw-diagnose-software-blog-ista-inpa-esys/ncs-expert-codieren-anleitung-e-serie), and [BimmerCode Expert mode/backups](https://bimmercode.app/manual/). The commercial NCS guide is cited for workflow, not an endorsement of software downloads or its security-setting advice.
 
-After confirming coding, rerun the complete installer and inspect its report. MFi files are necessary for authentication, but their absence is not the same problem as a missing plugin menu.
+BimmerCode warns that Expert mode can cause serious problems and is unsupported by its support team; it also warns that previously unlocked/modified or retrofitted head units may not be accessible. **Do the coding before installing this plugin where possible**; do not casually remove existing retrofits/unlocks to make an app connect. A specialist can confirm the appropriate route.
+
+**Go/no-go:** continue to the USB installer only after recording the head-unit identification, resolving known build incompatibilities, exporting a backup and reading back the required plugin coding. If settings were already enabled, verification/backups are enough; there is no need to write them again. If fixing a missing menu on an existing install, rerun the complete installer after confirming coding and inspect its report. MFi files are necessary for authentication, but their absence is not the same problem as a missing plugin menu.
 
 ## Installer does not run or stops
 
