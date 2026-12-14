@@ -1,0 +1,23 @@
+# Authentication material must never be committed, including public test identities.
+MFI/
+mfi/
+**/MFI/
+**/mfi/
+*.pk8
+*.p7b
+*.key
+*.pem
+AAHU.CRT
+
+# Downloaded payloads and private vehicle diagnostics stay outside this repository.
+*.zip
+*.so
+*.bin
+*.img
+HmiMain
+CPLOGS/
+CICINFO/
+CPLRECOVERY/
+CPLINSTALL.TXT
+CICINFO.TXT
+CPLRECOVERY.TXT
