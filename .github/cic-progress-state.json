@@ -1,21 +1,25 @@
 {
   "schema_version": 1,
   "baseline_date": "2026-12-14",
+  "last_material_update": "2026-12-16",
   "coverage": {
     "spoolstreet_native": {
       "url": "https://spoolstreet.com/threads/cic-running-android-auto-native.11696/",
-      "last_page": 22,
-      "last_post_number": 429
+      "last_page": 26,
+      "last_post_number": 519,
+      "last_observed_post_url": "https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146595"
     },
     "spoolstreet_nbt_look": {
       "url": "https://spoolstreet.com/threads/nbt-id4-look-for-cic.11729/",
-      "last_page": 1,
-      "last_post_number": 16
+      "last_page": 2,
+      "last_post_number": 29,
+      "last_observed_post_url": "https://spoolstreet.com/threads/nbt-id4-look-for-cic.11729/post-146530"
     },
     "z4_forum": {
       "url": "https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/",
-      "last_page": 2,
-      "last_observed_post_url": "https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/post-2197778"
+      "last_page": 3,
+      "last_post_number": 52,
+      "last_observed_post_url": "https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/post-2198116"
     }
   },
   "known_baseline": {
@@ -25,5 +29,32 @@
     "carplay_full_source": "not located",
     "wireless": "experimental demonstrations; no turnkey public package located",
     "nbt_look": "demonstrated; no public installer located"
+  },
+  "known_current": {
+    "full_carplay_release": "cic_cpl-2026.12.14.zip",
+    "release_url": "https://github.com/wdijahah/bmw-cic-mmi/releases/tag/2026.12.14",
+    "release_published_at": "2026-12-15T18:56:23Z",
+    "release_commit": "91ef794abfe016371a335b19d0b06bb0834ae445",
+    "android_auto_release": "1.1.2",
+    "carplay_full_source": "https://github.com/wdijahah/bmw-cic-mmi/tree/2026.12.14/cpl",
+    "source_supported_hmimain_profiles": 18,
+    "connection_fix": "NTB16 PR 4 included in 12.14; do not apply old CPL.zip",
+    "voice": "initial mic/echo support in 12.14; nosvs.on workaround; residual echo/muffled audio reported",
+    "wireless": "experimental RTL8821CU/T2UB Nano in 12.14; public Pi Zero 2 W package with mic/Siri",
+    "pi_package_url": "https://spoolstreet.com/attachments/wireless-carplay-pi-zip.118066/",
+    "wired_usb": "12.14 hangs with failed automatic recovery still reported; CIC reboot required in E70 case",
+    "source_only_fixes": [
+      {
+        "url": "https://github.com/wdijahah/bmw-cic-mmi/pull/5",
+        "status": "F11 1123B camera/PDC/roller fixes merged after release tag",
+        "commit": "5325aa99638054885b0e1fab67acc2f6b7a90f33"
+      },
+      {
+        "url": "https://github.com/wdijahah/bmw-cic-mmi/pull/6",
+        "status": "China auxsrc process-name fix open/uncompiled; owner reports local binary workaround"
+      }
+    ],
+    "nbt_look": "still no public installer/source through page 2 post 29",
+    "community_guide_post": "https://spoolstreet.com/threads/apple-carplay-running-on-cic-native.11739/post-146431"
   }
 }

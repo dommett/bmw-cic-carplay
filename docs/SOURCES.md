@@ -4,7 +4,7 @@
 
 ## What was reviewed
 
-Research snapshot: **14 December 2026**. Read the main Spoolstreet discussion page by page through **post 429** and the NBT-look discussion through **post 16**. Read browser-visible text, including later corrections and quoted earlier reports; videos/images were not exhaustively transcribed. No installation or vehicle testing was performed for this repository.
+Research snapshot: **16 December 2026**. The baseline covered main-thread pages 1-22; this check re-read pages 21-22 and continued through **page 26/post 519**, plus the five edited author/patch posts listed in the monitoring skill. NBT-look was read through **page 2/post 29**. Read browser-visible text, including corrections and useful quotes; videos/images were not exhaustively transcribed. No software was executed or tested on a vehicle for this repository. Post numbers can change; linked post IDs are the stable references.
 
 All main-thread pages reviewed:
 
@@ -29,11 +29,15 @@ All main-thread pages reviewed:
 [19](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-19) /
 [20](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-20) /
 [21](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-21) /
-[22](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-22).
+[22](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-22) /
+[23](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-23) /
+[24](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-24) /
+[25](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-25) /
+[26](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-26).
 
-Additional primary discussion: [NBT ID4 look for CIC](https://spoolstreet.com/threads/nbt-id4-look-for-cic.11729/), one page.
+Additional primary discussion: [NBT ID4 look for CIC](https://spoolstreet.com/threads/nbt-id4-look-for-cic.11729/) / [page 2](https://spoolstreet.com/threads/nbt-id4-look-for-cic.11729/page-2). Also reviewed the [opening post of the linked CP installation guide](https://spoolstreet.com/threads/apple-carplay-running-on-cic-native.11739/post-146431): it now recommends official 12.14 and withdraws its earlier all-in-one overlay because that replaced the F30 `1123S` profile.
 
-Cross-check: Z4-forum [page 1](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/) and [page 2](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/page-2), especially the actual [initial install test](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/post-2197639) and [later audio fix](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/post-2197778). This overlaps a Spoolstreet participant, not independent laboratory validation.
+Cross-check: Z4-forum [page 1](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/), [page 2](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/page-2) and new [page 3](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/page-3), through **post 52**. The [12.14 E89 update](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/post-2198112) reports continued strong performance but explicitly says wireless/AEC were not tested; the [final reply](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/post-2198116) confirms steering-wheel Siri and no simultaneous radio/CP yet. This is the same Spoolstreet participant cross-posting, not independent vehicle validation.
 
 Bimmerpost/E90Post and Bimmerfest searches did not locate a newer native CIC package. The relevant-looking [F10 Bimmerpost discussion](https://f10.bimmerpost.com/forums/showthread/1856670/apple-carplay-module-for-2011-cic) and [Bimmerfest retrofit thread](https://www.bimmerfest.com/threads/carplay-android-retrofit-for-cic-idrive-bimmertech-version-and-it%E2%80%99s-amazing.1391271/) describe hardware modules, not this solution. A [car1337 result](https://car1337.com/threads/cic-android-auto.1547/) was inaccessible (HTTP 403) and was not used as evidence. Search results are not proof that no other release exists.
 
@@ -41,9 +45,10 @@ Bimmerpost/E90Post and Bimmerfest searches did not locate a newer native CIC pac
 
 | Project/artifact | Status at snapshot | Decision |
 |---|---|---|
-| **scrypt_tokens `cic_cpl-2026.12.11.zip`** | Working native wired CarPlay; author update explains F-series controls/support | Use as base. [post 124](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146049), [post 160](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146091). |
-| **rmrbpt `CPL.zip`** | Community binary patch for a particular connection failure | Symptom-specific optional overlay, not the latest complete release. [post 314](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146261). |
-| Later microphone/echo/wireless work | Test results and developer progress, but no newer full public package located | Do not label the promised fixes as included in 12.11. [developer update](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146309). |
+| **scrypt_tokens `cic_cpl-2026.12.14.zip`** | Official full CP release, published 15 December, with public source, 18 HmiMain profiles, initial mic/echo support and RTL8821CU wireless | Current base. [Author](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146453), [release](https://github.com/wdijahah/bmw-cic-mmi/releases/tag/2026.12.14). Initial fixes are not a guarantee of clear calls or stable USB. |
+| **rmrbpt `CPL.zip` / old 12.11 base** | Historical connection workaround | NTB16 fix is included in official 12.14; do not overlay the old library. [Original report](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146261), [merged source fix](https://github.com/wdijahah/bmw-cic-mmi/pull/4). |
+| Camera/PDC/roller fixes on source `main` | Merged 16 December, **after** the release tag | [wdijahah/bmw-cic-mmi#5](https://github.com/wdijahah/bmw-cic-mmi/pull/5) reports tested F11 `1123B` fixes; not in the published 12.14 ZIP. |
+| China-process-name, seamless AA/CP switching and universal-stick proposals | Open source PRs, not a released package | [wdijahah/bmw-cic-mmi#6](https://github.com/wdijahah/bmw-cic-mmi/pull/6), [wdijahah/bmw-cic-mmi#7](https://github.com/wdijahah/bmw-cic-mmi/pull/7), [wdijahah/bmw-cic-mmi#8](https://github.com/wdijahah/bmw-cic-mmi/pull/8). Do not treat uncompiled/untested proposals as shipped fixes. |
 | josemalm32 Android Auto 1.1.2 | Separate released Android-phone implementation | Not an iPhone/CarPlay installer. [upstream release](https://github.com/josemalm32/bmw-cic-androidauto/releases/tag/1.1.2). |
 | Early pvalerio AA CustomV3 packages | Superseded by upstream AA changes | Do not prefer old custom packages over upstream. [edited post 21](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-145800). |
 | Third-party "full package" mirrors | Ambiguous provenance/version, sometimes conflated with AA in replies | Not used as canonical downloads. See [confusion in posts 331-336](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-17). |
@@ -52,15 +57,21 @@ For refreshing this guide, check the **edited author post and attachment bytes**
 
 ## Source code found
 
-**Full source corresponding to the released native CarPlay plugin was not located.** The author says they intend to clean it up/share it in [post 135](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146061) and [post 344](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146309). That is not an available repository or reproducible build.
+**The author's actual CarPlay source is now public: [wdijahah/bmw-cic-mmi](https://github.com/wdijahah/bmw-cic-mmi), under `cpl/`.** The edited release posts and [new announcement](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146453) establish provenance. The old `wdijahah/bmw-cic-androidauto` URL redirects there; it is not the separate josemalm32 repository.
 
-The release does expose installer shell code (`CPL\install.sh`; root `copie_scr.sh` is encoded), metadata/XML and settings. The actual plugin/runtime are compiled `.so` files and the video payloads are binary. Static script inspection supports the documented install/recovery behavior; it cannot establish complete binary safety or reproduce the CarPlay implementation.
+Release **2026.12.14** points to commit [`91ef794abfe016371a335b19d0b06bb0834ae445`](https://github.com/wdijahah/bmw-cic-mmi/tree/91ef794abfe016371a335b19d0b06bb0834ae445). Use that revision when comparing release behavior, rather than assuming development `main` is identical. In particular, NTB16 [wdijahah/bmw-cic-mmi#4](https://github.com/wdijahah/bmw-cic-mmi/pull/4) is included in the tag; the later F11 camera/PDC fix is not.
+
+The [tagged build guide](https://github.com/wdijahah/bmw-cic-mmi/blob/2026.12.14/cpl/README.md) specifies recursive submodules; appropriately licensed **QNX Momentics 6.3.0 SP3 SH4 GNU tools**, **TI C6000 7.4.24**, Python 3.9+ and Pillow. Build with `cpl/tools/build.py`, setting `QNX_HOST`, `QNX_TARGET`, `TI_CGT`, `DSP_BUILD`, `ICONS_DIR` and, only for an authorized identity outside Git, `MFI_DIR`. Without `MFI_DIR`, the built stick omits the identity. Toolchain access and code licensing do not grant rights to MFi material.
+
+`cpl` is GPL-3.0 **except `cpl/src/dsp`**, which retains PolyForm Noncommercial 1.0.0 terms; shared/third-party components have their own notices. `aa/` is separate. Installer/recovery source and downloaded archive settings were inspected; we did not reproduce the build or audit the entire source/binaries.
 
 | Public source | What it actually provides |
 |---|---|
+| [wdijahah/bmw-cic-mmi/cpl](https://github.com/wdijahah/bmw-cic-mmi/tree/2026.12.14/cpl) | Author's actual native **CarPlay** plugin/runtime, installer, DSP changes, wireless implementation and build tooling; [shared components](https://github.com/wdijahah/bmw-cic-mmi/tree/2026.12.14/com) include decoder and Realtek firmware. |
 | [josemalm32/bmw-cic-androidauto](https://github.com/josemalm32/bmw-cic-androidauto) | Real CIC **Android Auto** plugin/DSP/installer/build source. PolyForm Noncommercial license; preserve upstream terms/notices. |
 | [gpawlowicz/bmw-cic-carplay](https://github.com/gpawlowicz/bmw-cic-carplay) | Fork with experimental `feature/carplay-cic-native` and `feature/carplay-ccpa` branches; no verified matching release. **Not the source of scrypt_tokens' working binary.** |
-| [AirisRX/bmw-cic-carplay](https://github.com/AirisRX/bmw-cic-carplay) | Diagnostics/planning, not the released native receiver. Its older feasibility conclusions are superseded by working forum demonstrations. |
+| [AirisRX/bmw-cic-carplay](https://github.com/AirisRX/bmw-cic-carplay) | Previously diagnostics/planning, not the released receiver; returned 404 during this check. Do not rely on its older feasibility conclusions. |
+| [pvalerio's cicbridge attachment](https://spoolstreet.com/attachments/wireless-carplay-pi-zip.118066/) | Python bridge/receiver scripts plus setup/README and experimental mirroring libraries; source is attached to the [original forum post](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146205), not a verified standalone GitHub project. |
 | [Roylyl/MacPlay](https://github.com/Roylyl/MacPlay) | macOS CarPlay receiver source, not a CIC plugin; identity rights are separate from code licensing. [Provenance caveat](DOWNLOADS.md#mfi-identity). |
 | [snusbandit/cic-info-win](https://github.com/snusbandit/cic-info-win) | Diagnostic/readiness source; not a CarPlay implementation. |
 | [josemalm32/cic-plugin-framework](https://github.com/josemalm32/cic-plugin-framework) | Separate early CIC framework. Its [author's WIP post](https://spoolstreet.com/threads/wip-cfw-%E2%80%93-a-small-plugin-framework-for-cic.11732/post-146304) describes emulator/host tests and unresolved in-car rendering. Not a CP prerequisite. |
@@ -75,11 +86,28 @@ For source builds follow upstream [build instructions](https://github.com/josema
 
 ## Wireless is not the golden path
 
-The public base path is **wired through the glovebox USB**. The factory Combox does not add the required native Wi-Fi receiver.
+**Verify wired installation first**, then choose one of these public, still experimental routes. Factory Combox alone does not provide the required Wi-Fi receiver.
 
-- **Generic CarPlay dongles:** multiple failures; not a supported shopping list. The [E87 report](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146385) specifically has working wired CP but failed adapters. SAVIO TR-19 successes elsewhere in the thread concern **Android Auto**, not CP.
-- **cicbridge / Raspberry Pi Zero 2 W:** pvalerio demonstrates wireless CP/audio and describes Pi Zero 2 W, microSD, DietPi and a USB data connection in [post 261](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146205). But [post 397](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146375) still says packaging is being finished. **No downloadable package was found through post 429**; do not invent an image/setup URL or assume a generic Pi tutorial suffices. USB power limits/audio glitches are noted.
-- **TP-Link Archer T2UB Nano driver:** scrypt_tokens reports progress with bugs in [post 344](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146309); no public turnkey driver/package was located. Do not buy it assuming plug-and-play.
+### Direct RTL8821CU
+
+Official **12.14** includes the driver/firmware. The [tagged author guide](https://github.com/wdijahah/bmw-cic-mmi/blob/2026.12.14/cpl/README.md#wireless) names **TP-Link Archer T2UB Nano (RTL8821CU Wi-Fi + Bluetooth)** as tested. Other RTL8821CU combo devices are untested; **RTL8811CU, RTL8812BU and RTL8188 are unsupported**. Verify the actual chipset, not just a similar product name.
+
+After installing the full release, replace the phone cable with that dongle in the glovebox port, open CarPlay/Connect and pair from the iPhone's **Settings > General > CarPlay** available-car list, allowing Bluetooth/Wi-Fi prompts. The author's guide does not document a separate manual SSID/password setup. Firsthand [wireless report](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146507) notes faint crackling; an [E70 owner](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146584) found wireless worked in an initial short test while wired USB repeatedly hung. Neither establishes long-term reliability or fixes every audio issue.
+
+Generic Carlinkit-style CP adapters remain a different protocol/device class, not interchangeable with the supported Wi-Fi/BT stick. The [E87 report](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146385) has wired CP but failed generic adapters. SAVIO TR-19 reports concern **Android Auto**, not this CarPlay path.
+
+### Raspberry Pi Zero 2 W alternative
+
+pvalerio now supplies [Wireless-CarPlay-Pi.zip](https://spoolstreet.com/attachments/wireless-carplay-pi-zip.118066/) in the [updated original post](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146205). Its README names **Z4 E89** testing. The [later update](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146495) adds Siri/mic audio against 12.14. This is a more involved community bridge, not an official ready-flashed image.
+
+1. Establish working wired CP; obtain **Pi Zero 2 W**, short micro-USB **data** cable and a spare microSD. Use **8 GB+** per the archive README (the forum post says 2 GB+).
+2. Flash the official [DietPi Raspberry Pi 64-bit image](https://dietpi.com/#download), Debian 13; enable Wi-Fi/country in `dietpi.txt` and configure home Wi-Fi in `dietpi-wifi.txt`, following [DietPi's preparation guide](https://dietpi.com/docs/install/). Formatting erases that SD card.
+3. Copy only `cicbridge` to the boot partition. Add your authorized identity privately under `cicbridge/MFI`; none is included. Do **not** copy the ZIP's loose `libcicplay.so` into the CIC installer for ordinary wireless CP.
+4. First boot on a separate power supply, finish DietPi's own first-run/SSH setup and change its default password. Review the script before running **`bash /boot/firmware/cicbridge/setup.sh` on the Pi**. It installs packages, changes boot/network/service settings and reboots into a read-only-root configuration; it is not a script to run on the car or your PC.
+5. Connect the Pi's middle **USB data** port, not PWR, to glovebox USB; wait about a minute. Select CIC CarPlay > Connect; on iPhone select **CIC CarPlay** in Settings > General > CarPlay and confirm pairing/CarPlay.
+6. For diagnosis use the archive's `cblog`/`cbsave` instructions. For an update, `cbrw` reboots writable; replace the scripts and rerun setup to restore read-only mode. Read-only root reduces power-cut risk, not an absolute guarantee against corruption; pairing/boot data can still be written.
+
+Keep the SD card, Wi-Fi configuration and identity private. Optional `cicmirror` plus the loose **12.14-only** `libcicplay.so` enables the author's experimental landscape screen-mirroring branch; it is less stable, can need retries and is **not part of official 12.14**. Do not mix it into the golden path. Only test video while safely parked.
 
 ## NBT ID4 appearance is separate and unreleased
 
@@ -87,7 +115,7 @@ BoostMakers' [announcement](https://spoolstreet.com/threads/nbt-id4-look-for-cic
 
 [Post 7](https://spoolstreet.com/threads/nbt-id4-look-for-cic.11729/post-146292) says distribution is planned but each HMI version needs adaptation; plugin activation is required. [Post 13](https://spoolstreet.com/threads/nbt-id4-look-for-cic.11729/post-146335) explains the working name "Sport," switchable factory/ID4 appearance, animation choices and a custom drawing engine; switching appearance does not require reboot.
 
-Through **post 16**, the thread contains a demonstration and discussion, **no public installer/source download**. Do not install an unrelated "ID4" firmware package or wait for this skin to install CarPlay.
+Through **page 2/post 29**, the thread still contains **no public installer/source download**; the author answers ["Not yet"](https://spoolstreet.com/threads/nbt-id4-look-for-cic.11729/post-146516) in the release discussion. Do not install an unrelated "ID4" firmware package or wait for this skin to install CarPlay.
 
 ## Evidence limits and redistribution
 

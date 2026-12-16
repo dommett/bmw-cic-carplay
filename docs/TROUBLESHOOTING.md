@@ -15,7 +15,7 @@ Complete the version and OBD-II coding checks **before running the CarPlay insta
 | F-series software IDs | Read the actual HU_CIC software inventory with E-Sys or use the optional tool below; retain raw SWFL/BTLD identifiers/versions and the programming date where reported | More useful evidence than a guessed C1A-equivalent label; an unmapped ID remains unknown |
 | Exact HmiMain build, for example `B1107-501-1123I` | Retain it when reported in diagnostics/logs. If ordinary OBD identification does not expose it, ask the maintainer about the [diagnostic-only extraction tools](DOWNLOADS.md#download-list) before installing | The profile distinction that can explain why two nominally C1A cars differ |
 
-Do not install CarPlay merely to discover whether a firmware flash is needed. If the identity/build is unsupported or uncertain, obtain a maintainer assessment first; do not copy another unit's firmware or infer support from a green readiness badge. Known C1A-family [F11](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146125) and [E61](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146412) failures show why this distinction matters.
+Do not install CarPlay merely to discover whether a firmware flash is needed. Compare against the [18 official 12.14 profiles](COMPATIBILITY.md#official-1214-source-profiles). If unsupported or uncertain, obtain a maintainer assessment first; do not copy another unit's firmware or infer support from a green readiness badge. Historical C1A-family [F11](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146125) and [E61](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146412) failures show why exact builds matter; the E61 `1123I` profile has since been added, but F11 `1123Q` is not listed.
 
 ### Optional F-series Windows version check
 
@@ -62,6 +62,8 @@ BimmerCode warns that Expert mode can cause serious problems and is unsupported 
 
 **Go/no-go:** continue to the USB installer only after recording the head-unit identification, resolving known build incompatibilities, exporting a backup and reading back the required plugin coding. If settings were already enabled, verification/backups are enough; there is no need to write them again. If fixing a missing menu on an existing install, rerun the complete installer after confirming coding and inspect its report. MFi files are necessary for authentication, but their absence is not the same problem as a missing plugin menu.
 
+For 12.14 voice/call testing also verify **`SVS = aktiv`** where applicable, leaving `MIC_OVER_MOST` consistent with actual wiring. If voice still fails, use the [symptom-specific `nosvs.on` branch](#calls-siri-echo-or-muffled-music), not wholesale recoding. A new AA `feat/codingauto` USB-coding branch is described as **emulator-tested, not vehicle-tested** in the [main-thread discussion](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-26); it does not replace the proven OBD-II prerequisite here.
+
 ## Installer does not run or stops
 
 1. Check **FAT32**, extracted root layout, original encoded `copie_scr.sh`, and the **glovebox** port. An installer nested one directory deep is wrong.
@@ -79,33 +81,49 @@ Sources: [hot-plug](https://spoolstreet.com/threads/cic-running-android-auto-nat
 | `MFI Identity missing` or installer warns no MFI | Supply **both actual binary identity files** in root `MFI`, using an identity you are authorized to use; reinsert full installer after CIC boots. [Identity details](DOWNLOADS.md#mfi-identity). |
 | Phone only charges / "no iPhone found" | Use glovebox USB, direct known-good data cable, no hub/dongle. Check phone CarPlay permission. Charging alone does not demonstrate a data link, and this port may provide poor charging. |
 | First authentication seems stuck | Give it 1-2 minutes before changing files; the author describes first authentication as slow. |
-| `iAP connection ended`, especially the iPhone 17/iOS 27.2.1 case | After checking identity/cable, consider the **optional community library patch**, not an AA ZIP. Preserve the base installer for comparison. [Patch instructions and limits](DOWNLOADS.md#applying-the-optional-connection-patch). |
+| `iAP connection ended`, especially the iPhone 17/iOS 27.2.1 case | Check identity/cable, then use **official 12.14**, which includes the NTB16 fix. Do not copy the old 12.11 community library over it. [Patch history and limits](DOWNLOADS.md#applying-the-optional-connection-patch). |
 | Connects then drops with `LINK_LOST` | Try a second proven data cable, collect logs and identify exact head-unit/phone versions. A cable is not a universal fix: the E90 report reproduced across cables. Reboot may restore a wedged audio path, not solve its cause. |
+| 12.14 repeatedly says `Restarting USB...`; port stays dead | This remains reported even though automatic recovery is implemented. Preserve logs, then restart CIC normally while parked; the supported RTL8821CU wireless route is a reported alternative, not a proven universal fix. See below. |
 
 Sources: [author first-auth explanation](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146049), [two-car first connection](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146173), [HTML identity trap](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146277), [library patch](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146261), [E90 LINK_LOST](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146303), [charging limitation](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/post-2197672).
+
+**12.14 USB reliability:** an [E70 owner](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146584) reproduced hangs across cables, with **8/8 recovery attempts failing until reboot**, and a short successful T2UB Nano wireless test. An [F11 owner](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146561) reports a USB restart/crash after about 20 minutes. These contradict any claim that automatic USB recovery fully resolves disconnects.
+
+Another [owner reports wired works with a fully charged phone](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146595) while wireless avoids their issue. Charging the phone before a controlled retest is a narrow workaround lead; the proposed USB-current explanation is **not independently measured or a universal diagnosis**. Do not connect arbitrary powered Y-cables/hubs or backfeed the CIC to test that theory.
 
 ## No picture or noHMI
 
 **Separate authentication from HMI integration.** The phone listing `BMW_CIC`, audio playing, or permission succeeding does not prove the plugin can draw on that HmiMain build.
 
-- Runtime `O:noHMI`, `no HmiMain profile matched`, `HMI executor not captured`, or "Cannot communicate with CIC" warrants collecting the exact build and logs for the developer. Known cases include `B1107-501-1123I` and `B1107-501-1123Q`.
-- `HMIMAIN_NOT_FOUND` in **`CICINFO.TXT` alone** is different: the installer's diagnostic attempt to locate/copy the binary can fail. Do not classify support solely from that line.
+- Runtime `O:noHMI`, `no HmiMain profile matched`, `HMI executor not captured`, or "Cannot communicate with CIC" warrants collecting the exact build and logs. Check official 12.14 first: historical `1123I` now has a profile; `1123Q` remains unlisted.
+- Historical `HMIMAIN_NOT_FOUND` in **`CICINFO.TXT` alone** is different: the old installer's diagnostic copy attempt could fail. Current 12.14 no longer performs that copy. Do not classify runtime support solely from an old report.
 - `DSP_PATCH_FAILED_UNKNOWN_DSP_IMAGE` or `DSP_BLOB_REJECTED` indicates a DSP-side problem; the installer can proceed without a usable video blob. Send the exact report rather than substituting another car's firmware files.
 - Do not rename `MFI` to `HMI`, replace the vehicle's HmiMain with somebody else's, or disable profile checks.
 
 Sources: [F11 build mismatch](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146125), [F25 mismatch](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146388), [E61 noHMI](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146407), [exact E61 build](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146412), and static inspection of `CPL\install.sh`.
 
+**China-region `1215A` exception:** `auxsrc dec2` exit 2/status 512 with video-input failure can be a process-name mismatch (`CicHighAsnSecond`, not the European/US process), even though this HmiMain is listed. An owner reports a local binary workaround, but [wdijahah/bmw-cic-mmi#6](https://github.com/wdijahah/bmw-cic-mmi/pull/6) is still open/uncompiled at snapshot. Report the region/build; do not blindly patch bytes or substitute an ECE/US firmware.
+
 **Firmware flashing is not ordinary coding.** If the exact build is unsupported, ask the developer whether a profile can be added, or use a qualified BMW programming specialist. The thread discusses ICOM/MOST and ISTA/P/WinKFP for firmware work; do not extrapolate a casual K+DCAN/ENET flash recipe from the plugin-install instructions ([discussion](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-12)).
+
+### Diagnostic extraction for a missing profile
+
+Only when the maintainer needs exact binaries: use the **separate** [official `cic_cpl-fs0.zip`](DOWNLOADS.md#download-list) on its own FAT32 stick, not mixed with installer/recovery. The [tagged script](https://github.com/wdijahah/bmw-cic-mmi/blob/2026.12.14/cpl/tools/fs0_copie_scr.plain.sh) reads CIC flash, writes `CICVER.TXT`, `CICVER\fs0.img` and related diagnostics to USB, and requests one reboot. It does **not** flash firmware.
+
+Inspect the report for `FS0_COPIED` and a plausible complete dump; `DONE` alone does not establish a successful copy. Save the output privately. On a PC use the tagged source's `cpl/tools/extract_fs0.py` with `CICVER/fs0.img` to extract HmiMain/DSP for a maintainer request. Never publish `fs0.img`, FSC/vehicle identity data or crash dumps; send proprietary binaries only privately when requested and legally permitted.
+
+If the new dumper fails, the **older author `cic_version.zip`** is a reported diagnostic fallback, not an installer substitute: [2011 F25](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146514) and [2011 F11](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146520) owners obtained 128 MiB dumps after the newer tool failed. These are extraction successes, not confirmed CP compatibility.
 
 ## Calls, Siri, echo or muffled music
 
 1. Make a parked test call and check **both directions**. Separately test steering-wheel Siri, guidance and media. Do not assume "Hey Siri" wake support from a successful steering-button test.
 2. Compare with BMW Bluetooth disconnected. BMW Bluetooth can take over calls, hiding a broken CP microphone path; disabling it can reveal missing audio. Restore the original state if needed.
 3. Inspect vehicle-specific voice/microphone coding. Author advice includes CIC **`SVS = aktiv`** and, with Combox, **`SVS_EIN_AUS = nicht_aktiv`**. This is a diagnostic lead, **not a universal complete coding recipe**. Preserve your original values; `MIC_OVER_MOST`, `MICROPHONE` and `PHONE_TYPE` depend on actual wiring/equipment. A Combox configuration can legitimately show `MICROPHONE = no_microphone`.
-4. If the caller hears echo, lower speaker volume as a temporary mitigation. BMW Bluetooth calling can avoid echo on some cars, but one report finds it muffles CarPlay media. There is **no verified universal public echo fix** in the reviewed release.
-5. Collect logs for the maintainer. Later E89 call/Siri fixes were tested privately, with public release promised; do not assume `CPL.zip` is that call-audio fix.
+4. On **12.14**, if call/Siri audio or the mic still fails, create an **empty file named `nosvs.on` in `CPLSET`**, not `nosvs.on.txt`; reinstall with the full stick and inspect the report. This is the author's public workaround for voice connection problems, not a demand to change microphone wiring or a universal echo fix. Reusing an unmodified stick without this synchronized switch can remove it.
+5. If the caller hears echo, lower speaker volume as a temporary mitigation. **12.14 has initial echo/mic support, but faint echo, distant voice and muffled guidance still occur** in the [F11 test](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146532) / [follow-up](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146561). Bluetooth calling avoids echo for some cars but may conflict with/muffle CP audio; a selectable OEM BT media mode is only a [feature request](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146541).
+6. Collect normal logs, not call recordings. The old `CPL.zip` connection overlay is **not** the microphone fix and must not replace the 12.14 library.
 
-Sources: [author coding discussion](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146163), [Combox coding example](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-11), [C16 echo/music comparison](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146297), [E60 echo](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146301), [private fix/development update](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146309), [Z4 follow-up](https://z4-forum.com/threads/carplay-natively-running-on-e89-cic-idrive.159341/post-2197778).
+Sources: [author coding discussion](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146163), [Combox coding example](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/page-11), [C16 echo/music comparison](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146297), [E60 echo](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146301), [12.14 announcement](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146453), [tagged `nosvs.on` instruction](https://github.com/wdijahah/bmw-cic-mmi/blob/2026.12.14/cpl/README.md#troubleshooting).
 
 An existing aftermarket audio retrofit may have changed voice coding/routing. Do not prescribe an FSC bypass, remove unrelated vehicle functions, or blindly overwrite all voice parameters.
 
@@ -123,7 +141,7 @@ CPLOGS\<n>\...
 
 Include model/year, retrofit status, CIC firmware **and exact build**, audio system/Combox, package filename/hash, whether patched, phone/iOS, cable/port, coding changes, and precise reproduction. State whether other digital audio also stops.
 
-Inspect logs before sharing: they can contain identifiers and vehicle/phone information. Do not post `MFI` keys, whole firmware dumps, or `CICINFO\HmiMain` publicly; share a binary with the maintainer only when requested and legally permitted. The installer tries to copy HmiMain for profile work, so it may be present even if you only intended to collect logs.
+Inspect logs before sharing: they can contain identifiers, vehicle/phone information and crash dumps. **Never casually enable `aecrec.on` or `aecrec.all`: those switches record both sides of calls.** Do not include recordings without the necessary consent/legal authorization. Do not post `MFI` keys, whole firmware dumps or old `CICINFO\HmiMain` outputs publicly; share binaries with the maintainer only when requested and legally permitted. Current 12.14 does not copy HmiMain in `cpl_info`, but old logs/media may still contain it.
 
 Source: the [downloaded installer's](DOWNLOADS.md#what-installation-changes) `cpl_logs` and `cpl_info` functions; [author diagnostic request](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146063).
 
@@ -137,10 +155,12 @@ This **removes CarPlay**, including its HDD identity/state/settings. Keep your a
 4. If it reports `REMOVED_NO_REBOOT_HELPER`, its script instructs holding the volume knob for about **25 seconds** to restart CIC. If it reports a remount/removal failure, stop and retain the report; do not treat it as clean.
 5. If retrying, prepare a **fresh full installer** with the correct identity/coding and use the golden path again.
 
-Source: author's [recovery attachment](https://spoolstreet.com/attachments/cic_cpl-recovery-zip.117922/) and its statically decoded script. It does **not** revert coding, restore a complete factory image, or guarantee recovery of a head unit that cannot boot or run USB scripts. A boot loop/unresponsive unit requires specialist recovery, not endless blind USB retries.
+Source: author's [12.14 recovery asset](https://github.com/wdijahah/bmw-cic-mmi/releases/download/2026.12.14/cic_cpl-recovery.zip) and [tagged recovery source](https://github.com/wdijahah/bmw-cic-mmi/blob/2026.12.14/cpl/installer/recovery_copie_scr.plain.sh). It does **not** revert coding, restore a complete factory image, or guarantee recovery of a head unit that cannot boot or run USB scripts. A boot loop/unresponsive unit requires specialist recovery, not endless blind USB retries.
 
 ## Wireless, radio or AA switching
 
 **Use wired CarPlay first.** See the [wireless status](SOURCES.md#wireless-is-not-the-golden-path); a dongle that works for Android Auto is not CarPlay evidence.
 
 RADIO exits to the factory radio; background FM inside CP was discussed but not implemented ([author](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146163)). Both AA and CP can be installed, but their DSP state can persist: reboot before switching between them; seamless same-boot switching was not established ([author warning](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146042)).
+
+For F11 `1123B` camera/PDC return or roller/track problems, [wdijahah/bmw-cic-mmi#5](https://github.com/wdijahah/bmw-cic-mmi/pull/5) contains a tested source fix merged **after** the 12.14 release tag. The official ZIP does not yet include it. Seamless AA/CP switching is likewise an [open proposal](https://github.com/wdijahah/bmw-cic-mmi/pull/7), not a reason to omit the reboot precaution.
