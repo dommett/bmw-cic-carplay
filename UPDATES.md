@@ -2,6 +2,11 @@
 
 Baseline: [14 December 2026 research](docs/SOURCES.md). Daily entries start after this baseline; quiet days are omitted. Only major releases, fixes, hardware confirmations and practical workarounds appear here. Latest 10 eventful dates; older entries remain in Git history.
 
+## 2026-12-18
+- **Release:** [2026.12.15](https://github.com/wdijahah/bmw-cic-mmi/releases/tag/2026.12.15) (published 16 Dec) adds experimental mirroring, remapping/F-series wheel controls, Asia-process handling and two profiles (20 total); includes the F11 camera/PDC fixes.
+- **Workaround/limits:** failed F11 upgrade worked after [uninstall then fresh 12.15](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146741); back up identity first. [12.15 wired hangs](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146757) and [0947B missing menu](https://github.com/wdijahah/bmw-cic-mmi/issues/33) remain reported.
+- **Wireless audio:** E89-tested [retransmission](https://github.com/wdijahah/bmw-cic-mmi/pull/10) and [clock-resampling](https://github.com/wdijahah/bmw-cic-mmi/pull/15) fixes merged; **later source, not the 12.15 ZIP**.
+
 ## 2026-12-16
 - **Release/source:** official **2026.12.14** (published 15 Dec) adds 18 profiles, NTB16 connection fix and initial mic/echo support; `nosvs.on` is the missing-voice workaround. [Author/source](https://github.com/wdijahah/bmw-cic-mmi/releases/tag/2026.12.14).
 - **Wireless:** RTL8821CU/**T2UB Nano** is now supported; [Pi Zero 2 W package](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146205) is public with mic/Siri support. Both remain experimental.
