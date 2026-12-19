@@ -31,6 +31,7 @@ Installation/connection evidence: [author announcement](https://spoolstreet.com/
 
 | Need | Go to |
 |---|---|
+| Check firmware, verify ZIPs and USB contents, or review logs locally with Python | [Offline checks](docs/OFFLINE-CHECKS.md) |
 | Check CIC version; choose an OBD-II cable/app; back up and code plugins | [Pre-installation checks](docs/TROUBLESHOOTING.md#checking-cic-type-and-version) |
 | Download everything required; distinguish official release from patches | [Files, checksums and USB layout](docs/DOWNLOADS.md) |
 | Confirmed working models, partial successes and known failures | [Vehicle evidence matrix](docs/COMPATIBILITY.md) |

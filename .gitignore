@@ -21,3 +21,15 @@ CPLRECOVERY/
 CPLINSTALL.TXT
 CICINFO.TXT
 CPLRECOVERY.TXT
+
+# Local Python checks and private CIC diagnostic inputs
+__pycache__/
+*.py[cod]
+CICVER/
+CICVER.TXT
+*.TRC
+*.trc
+FSW_PSW.MAN
+fsw_psw.man
+*.log
+*.core
