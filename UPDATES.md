@@ -2,6 +2,10 @@
 
 Baseline: [14 December 2026 research](docs/SOURCES.md). Daily entries start after this baseline; quiet days are omitted. Only major releases, fixes, hardware confirmations and practical workarounds appear here. Latest 10 eventful dates; older entries remain in Git history.
 
+## 2026-12-19
+- A [2013 E92 328i owner](https://github.com/wdijahah/bmw-cic-mmi/issues/31#issuecomment-7848508207) connected after changing cables. [E92 M3 checks](docs/COMPATIBILITY.md#2013-e92-m3) still apply.
+- [Removing the stick early](https://github.com/wdijahah/bmw-cic-mmi/pull/28) can remove installed files during log collection. Wait for processing to finish.
+
 ## 2026-12-18
 - **Release:** [2026.12.15](https://github.com/wdijahah/bmw-cic-mmi/releases/tag/2026.12.15) (published 16 Dec) adds experimental mirroring, remapping/F-series wheel controls, Asia-process handling and two profiles (20 total); includes the F11 camera/PDC fixes.
 - **Workaround/limits:** failed F11 upgrade worked after [uninstall then fresh 12.15](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146741); back up identity first. [12.15 wired hangs](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146757) and [0947B missing menu](https://github.com/wdijahah/bmw-cic-mmi/issues/33) remain reported.
