@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_date": "2026-12-14",
-  "last_material_update": "2026-12-18",
+  "last_material_update": "2026-12-19",
   "coverage": {
     "spoolstreet_native": {
       "url": "https://spoolstreet.com/threads/cic-running-android-auto-native.11696/",
@@ -46,7 +46,7 @@
     "mirroring": "experimental official 12.15 AirPlay via supported dongle, mirror.on default; old Pi 12.14 overlay must not replace 12.15",
     "controls": "buttons.txt remapping and F-series wheel support in 12.15; inversion option later source only",
     "pi_package_url": "https://spoolstreet.com/attachments/wireless-carplay-pi-zip.118066/",
-    "wired_usb": "12.15 hangs and failed automatic recovery still reported; reboot restores operation, root stall unresolved",
+    "wired_usb": "12.15 hangs and failed automatic recovery still reported; reboot restores operation, root stall unresolved. E92 328i connected after cable change (issue 31).",
     "upgrade_workaround": "F11 Combox failed 12.14-to-12.15 update recovered after uninstall then fresh 12.15; recovery removes identity/settings",
     "released_fixes": [
       {
@@ -60,6 +60,10 @@
       }
     ],
     "source_only_fixes": [
+      {
+        "url": "https://github.com/wdijahah/bmw-cic-mmi/pull/28",
+        "status": "early USB removal protection proposed, absent from 12.15"
+      },
       {
         "url": "https://github.com/wdijahah/bmw-cic-mmi/pull/10",
         "status": "wireless retransmission fix merged after 12.15; E89 contributor binary-patch test",

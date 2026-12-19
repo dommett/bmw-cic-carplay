@@ -37,11 +37,20 @@ Historical [12.14 recovery](https://github.com/wdijahah/bmw-cic-mmi/releases/dow
 
 Machine-readable copy: [SHA256SUMS](../SHA256SUMS). These are **locally observed fingerprints**, not author-signed checksums or a security endorsement. If different, check whether the author replaced the attachment; do not assume the same version string means the same bytes.
 
-PowerShell verification, from the directory containing the downloads:
+The 12.14 and 12.15 recovery ZIPs have identical names and sizes but different hashes. Compare both downloads with the **12.15** rows before extracting. Stop if either differs.
+
+From the downloads directory on macOS, run
+
+```sh
+shasum -a 256 cic_cpl-2026.12.15.zip cic_cpl-recovery.zip
+```
+
+In Windows PowerShell, run
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\cic_cpl-2026.12.15.zip'
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\cic_cpl-recovery.zip'
+# Optional diagnostic ZIP
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\cic_cpl-fs0.zip'
 ```
 

@@ -4,12 +4,34 @@
 
 **"Working" below means a firsthand public CarPlay report, not independent testing or complete feature certification.** These are not Android Auto reports. Model year/chassis alone cannot establish compatibility: retrofits, exact HmiMain/DSP builds, coding, audio equipment and phone software matter.
 
-Updated **18 December 2026**. Older 12.11/12.14 reports remain historical evidence, not proof that each owner retested 12.15. Source-profile support and a successful vehicle test are listed separately.
+E9x reports updated **19 December 2026**. Broader survey through **18 December**. Older 12.11/12.14 reports remain historical evidence, not proof that each owner retested 12.15. Source-profile support and a successful vehicle test are listed separately.
+
+## 2013 E92 M3
+
+**Likely a candidate with original Professional Navigation. No M3 installation confirmed in the sources reviewed.** [BMW's North American head-unit guide](https://bmwtechinfo.bmwgroup.com/sib_attachments/B65%2009%2016%20Head%20unit%20overview_2_2019.pdf) lists CIC High with option 609 for E92 coupes through end of production. A 2012 build date does not identify the software running today.
+
+### Check from the driver's seat
+
+1. While parked, open **Navigation → Options → Navigation system version**. Record the whole line. On a North American car, **PREMIUM** points toward CIC High. The map year cannot identify the HmiMain build. Check the original equipment list for **609** if available. [2013 M3 manual, Navigation](https://carmanuals2.com/bmw/m3-coupe-2013-owner-s-manual-55072/page-145/).
+2. Find the USB socket **inside the glovebox**. With a plain FAT32 stick holding only a supported music file, check **CD/Multimedia → Music collection → Options → Music data import/export** for USB import. If you’re comfortable adding one track to the collection, choose **Import music (USB)** to confirm the port reads data. Otherwise, stop at the menu and leave the data test pending. The center armrest socket serves a different function. [2013 M3 manual, Music collection](https://www.carmanualsonline.info/bmw-m3-coupe-2013-e92-owner-s-manual/?srch=usb).
+
+### Before spending money or writing to the car
+
+- Confirm you can supply an [authorized MFi identity](DOWNLOADS.md#mfi-identity). [Upstream's reply to an individual owner](https://github.com/wdijahah/bmw-cic-mmi/issues/22) points to community resources but does not establish permission to use a third-party key. If you cannot meet this requirement, stop here.
+- Without equipment, ask an E-series BMW specialist for a **read-only identification and coding backup**. For DIY, see [Windows, K+DCAN and NCS Expert](TROUBLESHOOTING.md#obd-ii-equipment-and-preparation). NCS Expert groups the E92 under [E89](https://www.bimmerguide.de/mit-ncs-codieren/). Skip the F-series version checker.
+
+> Please identify my CIC variant, record the software IDs and coding index, and save the original CIC trace. Report REMOTE_HMI, SVS and MIC_OVER_MOST where present. If available, include the HmiMain family, full identifier and build number, and DSP image size. Please leave coding and firmware unchanged.
+
+Keep the trace private. If you only get a label like `CIC.C1A`, ask the maintainer how to confirm the [exact profile](#official-1215-source-profiles) before proceeding. OBD identification may not expose it. A missing match, existing faults or an unverified USB port are reasons to pause. Do not use the installer as a compatibility test.
+
+Once the checks pass, follow the [coding and recovery precautions](../README.md#prerequisites---before-the-usb-installer). Start wired, using a direct data cable. Test audio, Siri, both sides of a call, steering controls, return to iDrive and any fitted parking aids while stationary. Check reconnection after the next cold start before relying on it.
 
 ## Positive CarPlay reports
 
 | Vehicle as reported | Unit/setup and demonstrated result | Important qualification | Evidence |
 |---|---|---|---|
+| 2013 US E92 **328i** | CIC HIGH, DSP 2363004, Combox, HiFi, iPhone 15 Pro. Wired connection succeeded after trying more cables. | Tried 12.14 and 12.15. Owner did not specify which succeeded, exact HmiMain, call quality or sustained reliability. This is a different model from the M3. | [Setup and initial timeout](https://github.com/wdijahah/bmw-cic-mmi/issues/31), [owner follow-up](https://github.com/wdijahah/bmw-cic-mmi/issues/31#issuecomment-7848508207) |
+| 2012 E93 | CIC HIGH, `CIC_L6_1107 B1107-501-1121A`. Owner describes wired and T2UB Nano use on 12.15. | Controller feature request, limited evidence of operation. No M3 designation or call test. | [Owner report](https://github.com/wdijahah/bmw-cic-mmi/issues/23) |
 | Z4 E89; includes a 2011 car | C1A; 12.11 native display/music/GPS/PDC reports; pvalerio now supplies E89-tested Pi wireless scripts | Initial mic/echo support is now public in 12.14, not a guarantee of clear calls on every E89. | [C1A](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146046), [working update](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146053), [2011 car](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146088), [Pi package/test](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146205), [12.14](https://github.com/wdijahah/bmw-cic-mmi/releases/tag/2026.12.14) |
 | 2012 E88 | CIC.C1A; CarPlay working after correcting identity downloads | Earlier E88 posts about AA alone were not counted as CarPlay confirmation. | [post 366](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146341) |
 | 2011 E87 118d | CIC HIGH C1A; native CP 12.11 wired working | Generic wireless adapters did not work. | [post 403](https://spoolstreet.com/threads/cic-running-android-auto-native.11696/post-146385) |
@@ -64,7 +86,7 @@ Phone/iOS strings in this guide are the versions reported by the posters, not in
 
 ## Official 12.15 source profiles
 
-Exactly **20** profiles are listed in the [tagged CP README](https://github.com/wdijahah/bmw-cic-mmi/blob/2026.12.15/cpl/README.md#supported-hmimain-builds). This is an upstream implementation-support list, **not 20 independently confirmed vehicle setups**. Match family, full build string and build number. New `0947B` has unresolved missing-menu reports; new `1123Q` is explicitly **not car-tested**.
+Exactly **20** profiles are listed in the [tagged CP README](https://github.com/wdijahah/bmw-cic-mmi/blob/2026.12.15/cpl/README.md#supported-hmimain-builds). This is an upstream implementation-support list, **not 20 independently confirmed vehicle setups**. Match family, full build string, build number and DSP size. For example, `1121A` appears under both L5 and L6 with different build numbers. New `0947B` has unresolved missing-menu reports; new `1123Q` is explicitly **not car-tested**.
 
 | Family | HmiMain identifier | Build | DSP image bytes |
 |---|---|---:|---:|
