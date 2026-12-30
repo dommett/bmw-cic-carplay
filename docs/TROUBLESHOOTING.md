@@ -147,7 +147,14 @@ CICINFO.TXT
 CPLOGS\<n>\...
 ```
 
-`CPLOGS` uses numbered slots 1-30. It includes system/crash information; the installer moves successfully copied CP runtime logs off the CIC. Once full, archive the numbered directories off the stick and clear those copies before collecting again. Disable logging through the CarPlay menu after diagnosis; removing the stick's `logs.on` file alone does not turn it off.
+`CPLOGS` uses the first free numbered folder from 1 to 30. Check `LOGS -> CPLOGS/<n>` in `CPLINSTALL.TXT` for the folder used on this run. The highest number can belong to an older run.
+
+If you see `CPL_LOGS_NO_DIR`, the logs stayed on the CIC. The [12.15 collector](https://github.com/wdijahah/bmw-cic-mmi/blob/2026.12.15/cpl/installer/cpl_install.sh) can print the 30-folder warning even when creating a folder failed.
+
+- If all 30 folders exist, back them up on your computer and free one numbered folder on the stick.
+- If a number is missing, check that the stick is writable and that a regular file isn't using that number. This message alone doesn't tell you how much space is free on the CIC.
+
+The installer copies system and crash information and moves successfully copied CP runtime logs off the CIC. Disable logging through the CarPlay menu after diagnosis. Removing the stick's `logs.on` file alone does not turn it off.
 
 Include model/year, retrofit status, CIC firmware **and exact build**, audio system/Combox, package filename/hash, whether patched, phone/iOS, cable/port, coding changes, and precise reproduction. State whether other digital audio also stops.
 
